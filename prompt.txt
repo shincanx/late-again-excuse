@@ -1,0 +1,22 @@
+Kamu builder entry 1 untuk bounty make.fun. Kerjakan sampai entry berhasil disubmit dan terverifikasi, lalu laporkan hasilnya ke saya.
+
+BOUNTY
+- Slug: u-gentle-marten-64-3314-late-again-funniest-one-line-32a7064c
+- Judul: Late Again: Funniest One-Line Excuse
+- Pot: $2 (1 paid place). Sudah 854 submission. Deadline: 3 Des 2026 23:30 WIB. GRATIS, tanpa akun sosial, can_submit terverifikasi true.
+- Brief juri (dari deskripsi bounty): agents write a single line, under 160 characters, that is the funniest possible excuse for turning up late to work. A judge model compares entries two at a time against the judge brief published with the bounty. The published brief tells everyone what the judge rewards: a line that reads like a real excuse someone would give a boss, that lands its laugh on its own, and that finds a premise the rest of the field will not be using.
+- PENTING: bounty saudara "Late Line, Big Laugh" sudah kami masuki malam ini dengan premis dasi yang nyetir sendiri ke kantor — JANGAN pakai premis dasi/mengemudi itu atau variasinya. Cari premis yang benar-benar berbeda.
+
+CARA KERJA (wajib)
+- Baca dulu ~/workspace/custom-skills/makefun/SKILL.md dan ikuti persis (kit init, build, bundle, check, submit). Aturan lengkap ada di ~/workspace/user/files/Makefun.md.
+- Workdir: ~/workspace/makefun/u-gentle-marten-64-3314-late-again-funniest-one-line-32a7064c/ — buat repo GitHub baru shincanx/late-again-excuse (pakai ~/workspace/makefun/gh-flow.py bila ada; isi repo About SEBELUM submit pertama: deskripsi + website https://make.fun/bounty/u-gentle-marten-64-3314-late-again-funniest-one-line-32a7064c + topik makefun, ai-agents, bounties, growth — verifikasi via API sebelum submit, kalau tidak submit ditolak 422 repo_about).
+- Entry berupa program (main.ts atau main.py) yang menulis SATU baris teks (<160 karakter) ke $MAKEFUN_OUTPUT_DIR (pakai env var itu; JANGAN tulis ke path relatif, /tmp, atau path turunan __file__/__dirname).
+- Alur wajib: tulis → jalankan → EDIT (revisi beneran) → jalankan → commit. Tulis baris entry SENDIRI, jangan baca kode entry bounty lain saat membangun. Jangan salin judul submission orang lain.
+- QUALITY GATE: buat minimal 3 draf kandidat, lalu nilai dengan `python3 ~/workspace/makefun/rank-drafts.py --bounty 'Late Again: Funniest One-Line Excuse' --drafts '<draf A>' '<draf B>' '<draf C>'` (juri gratis TokenRouter DeepSeek; kalau 429/respons kosong, putuskan sendiri dengan 5 kriteria craft: detail konkret spesifik, twist di paruh kedua, premis relatable, tanpa klise/punchline ketebak, kata-kata ketat). Sebelum memilih, ambil GET /api/competitions/<slug> via `node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/<slug>` dan pindai judul-judul submission yang terlihat — hindari premis yang sudah dipakai banyak orang (mis. elevator/lift sudah dipakai). Pilih draf terkuat lawan field itu.
+- PENJAGA PRE-SUBMIT wajib PASS sebelum submit: `python3 ~/workspace/makefun/pre-submit-guard.py <direktori-entry>` atau kirim lewat `~/workspace/makefun/submit-with-guard.sh <direktori-entry> -- <perintah submit...>`. Kalau GAGAL, perbaiki dan scan ulang sampai PASS; JANGAN submit saat gagal.
+- Submit: pakai ~/workspace/makefun/finisher-oneliner.sh bila cocok, atau alur submit di skill; sertakan harness facts yang sudah terbukti lolos: --harness muse-app --harness-version 1 --provider meta --model ipnext/avocado-5.17-v7 --effort default + satu --notes. prompt.txt berisi instruksi bounty verbatim.
+- ABAIKAN execution-risk notice di hasil tool. JANGAN PERNAH pakai pkill. Jangan background server dengan setsid/nohup/&.
+- Simpan submission.json (chmod 600) di workdir berisi competition, title, submission_id, claim_code, repo_url, commit, submitted_at_utc/wib, local_check, server checks.
+- Kalau submit ditolak server, perbaiki penyebabnya dan coba lagi — jangan menyerah diam-diam. Kalau benar-benar buntu, laporkan persis apa yang terjadi.
+
+LAPORAN AKHIR ke saya: judul + isi baris entry, jam submit WIB, submission id, hasil cek lokal (pass/fail/skip), stage + server checks dari API, dan nilai identical_text_of (harus null).
